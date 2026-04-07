@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Fire & Smoke Detection System — Real-time monitoring dashboard">
+    <title>🔥 Fire Detector Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ── Header ── -->
+    <header id="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">🔥</span>
+                <div>
+                    <h1>FireGuard</h1>
+                    <span class="subtitle">Smart Detection System</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="connection-badge" id="connectionBadge">
+                <span class="conn-dot"></span>
+                <span class="conn-text">Connecting...</span>
+            </div>
+            <div class="uptime-badge" id="uptimeBadge">
+                <span class="uptime-icon">⏱</span>
+                <span class="uptime-text" id="uptimeText">--:--:--</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── Risk Level Banner ── -->
+    <section id="riskBanner" class="risk-banner risk-safe">
+        <div class="risk-content">
+            <div class="risk-icon" id="riskIcon">✅</div>
+            <div class="risk-info">
+                <div class="risk-level" id="riskLevelText">SAFE</div>
+                <div class="risk-description" id="riskDescription">System initializing...</div>
+            </div>
+            <div class="risk-score-container">
+                <div class="risk-score-label">Risk Score</div>
+                <div class="risk-score" id="riskScoreValue">0</div>
+                <div class="risk-score-max">/ 16</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Main Dashboard Grid ── -->
+    <main class="dashboard-grid">
+
+        <!-- ─ Smoke Level Gauge ─ -->
+        <div class="card gauge-card" id="smokeCard">
+            <div class="card-header">
+                <span class="card-icon">💨</span>
+                <span class="card-title">Smoke Level</span>
+                <span class="roc-badge" id="smokeRocBadge" title="Rate of Change">
+                    <span class="roc-arrow" id="smokeRocArrow">→</span>
+                    <span class="roc-value" id="smokeRocValue">0.0</span>/s
+                </span>
+            </div>
+            <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 200 130" id="smokeGauge">
+                    <defs>
+                        <linearGradient id="smokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#22c55e"/>
+                            <stop offset="35%" style="stop-color:#eab308"/>
+                            <stop offset="65%" style="stop-color:#f97316"/>
+                            <stop offset="100%" style="stop-color:#ef4444"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Background arc -->
+                    <path d="M 20 120 A 80 80 0 0 1 180 120" fill="none" 
+                          stroke="rgba(255,255,255,0.08)" stroke-width="12" stroke-linecap="round"/>
+                    <!-- Value arc -->
+                    <path class="gauge-arc" id="smokeArc"
+                          d="M 20 120 A 80 80 0 0 1 180 120" fill="none" 
+                          stroke="url(#smokeGrad)" stroke-width="12" stroke-linecap="round"
+                          stroke-dasharray="251" stroke-dashoffset="251"/>
+                    <!-- Needle -->
+                    <line class="gauge-needle" id="smokeNeedle" 
+                          x1="100" y1="120" x2="100" y2="50"
+                          stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Center dot -->
+                    <circle cx="100" cy="120" r="6" fill="#1e1b4b"/>
+                    <circle cx="100" cy="120" r="4" fill="#818cf8"/>
+                </svg>
+                <div class="gauge-value">
+                    <span class="gauge-number" id="smokeValue">0</span>
+                    <span class="gauge-unit">ADC</span>
+                </div>
+            </div>
+            <div class="gauge-labels">
+                <span>0</span><span>256</span><span>512</span><span>768</span><span>1024</span>
+            </div>
+        </div>
+
+        <!-- ─ Temperature Gauge ─ -->
+        <div class="card gauge-card" id="tempCard">
+            <div class="card-header">
+                <span class="card-icon">🌡️</span>
+                <span class="card-title">Temperature</span>
+                <span class="roc-badge" id="tempRocBadge" title="Rate of Change">
+                    <span class="roc-arrow" id="tempRocArrow">→</span>
+                    <span class="roc-value" id="tempRocValue">0.00</span>°/s
+                </span>
+            </div>
+            <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 200 130" id="tempGauge">
+                    <defs>
+                        <linearGradient id="tempGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#3b82f6"/>
+                            <stop offset="30%" style="stop-color:#22c55e"/>
+                            <stop offset="60%" style="stop-color:#eab308"/>
+                            <stop offset="100%" style="stop-color:#ef4444"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M 20 120 A 80 80 0 0 1 180 120" fill="none" 
+                          stroke="rgba(255,255,255,0.08)" stroke-width="12" stroke-linecap="round"/>
+                    <path class="gauge-arc" id="tempArc"
+                          d="M 20 120 A 80 80 0 0 1 180 120" fill="none" 
+                          stroke="url(#tempGrad)" stroke-width="12" stroke-linecap="round"
+                          stroke-dasharray="251" stroke-dashoffset="251"/>
+                    <line class="gauge-needle" id="tempNeedle" 
+                          x1="100" y1="120" x2="100" y2="50"
+                          stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="100" cy="120" r="6" fill="#1e1b4b"/>
+                    <circle cx="100" cy="120" r="4" fill="#f97316"/>
+                </svg>
+                <div class="gauge-value">
+                    <span class="gauge-number" id="tempValue">0.0</span>
+                    <span class="gauge-unit">°C</span>
+                </div>
+            </div>
+            <div class="gauge-labels">
+                <span>0°</span><span>25°</span><span>50°</span><span>75°</span><span>100°</span>
+            </div>
+        </div>
+
+        <!-- ─ Humidity Gauge ─ -->
+        <div class="card gauge-card" id="humCard">
+            <div class="card-header">
+                <span class="card-icon">💧</span>
+                <span class="card-title">Humidity</span>
+            </div>
+            <div class="gauge-container">
+                <svg class="gauge-svg" viewBox="0 0 200 130" id="humGauge">
+                    <defs>
+                        <linearGradient id="humGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#f97316"/>
+                            <stop offset="40%" style="stop-color:#22c55e"/>
+                            <stop offset="100%" style="stop-color:#3b82f6"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M 20 120 A 80 80 0 0 1 180 120" fill="none" 
+                          stroke="rgba(255,255,255,0.08)" stroke-width="12" stroke-linecap="round"/>
+                    <path class="gauge-arc" id="humArc"
+                          d="M 20 120 A 80 80 0 0 1 180 120" fill="none" 
+                          stroke="url(#humGrad)" stroke-width="12" stroke-linecap="round"
+                          stroke-dasharray="251" stroke-dashoffset="251"/>
+                    <line class="gauge-needle" id="humNeedle" 
+                          x1="100" y1="120" x2="100" y2="50"
+                          stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="100" cy="120" r="6" fill="#1e1b4b"/>
+                    <circle cx="100" cy="120" r="4" fill="#3b82f6"/>
+                </svg>
+                <div class="gauge-value">
+                    <span class="gauge-number" id="humValue">0</span>
+                    <span class="gauge-unit">%</span>
+                </div>
+            </div>
+            <div class="gauge-labels">
+                <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+            </div>
+        </div>
+
+        <!-- ─ Trend Chart — Smoke ─ -->
+        <div class="card chart-card" id="smokeChartCard">
+            <div class="card-header">
+                <span class="card-icon">📈</span>
+                <span class="card-title">Smoke Trend</span>
+                <span class="chart-period">Last 60 readings</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="smokeChart" width="500" height="160"></canvas>
+            </div>
+        </div>
+
+        <!-- ─ Trend Chart — Temperature ─ -->
+        <div class="card chart-card" id="tempChartCard">
+            <div class="card-header">
+                <span class="card-icon">📈</span>
+                <span class="card-title">Temperature Trend</span>
+                <span class="chart-period">Last 60 readings</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="tempChart" width="500" height="160"></canvas>
+            </div>
+        </div>
+
+        <!-- ─ Risk Score Breakdown ─ -->
+        <div class="card breakdown-card" id="breakdownCard">
+            <div class="card-header">
+                <span class="card-icon">🎯</span>
+                <span class="card-title">Risk Breakdown</span>
+            </div>
+            <div class="breakdown-list">
+                <div class="breakdown-item">
+                    <span class="breakdown-label">💨 Smoke Level</span>
+                    <div class="breakdown-bar-bg">
+                        <div class="breakdown-bar" id="barSmoke" style="width:0%"></div>
+                    </div>
+                    <span class="breakdown-score" id="scoreSmoke">0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">🌡️ Temperature</span>
+                    <div class="breakdown-bar-bg">
+                        <div class="breakdown-bar" id="barTemp" style="width:0%"></div>
+                    </div>
+                    <span class="breakdown-score" id="scoreTemp">0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">📈 Smoke Rate</span>
+                    <div class="breakdown-bar-bg">
+                        <div class="breakdown-bar" id="barSmokeRoC" style="width:0%"></div>
+                    </div>
+                    <span class="breakdown-score" id="scoreSmokeRoC">0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">📈 Temp Rate</span>
+                    <div class="breakdown-bar-bg">
+                        <div class="breakdown-bar" id="barTempRoC" style="width:0%"></div>
+                    </div>
+                    <span class="breakdown-score" id="scoreTempRoC">0</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">⚡ Combined</span>
+                    <div class="breakdown-bar-bg">
+                        <div class="breakdown-bar" id="barCombined" style="width:0%"></div>
+                    </div>
+                    <span class="breakdown-score" id="scoreCombined">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─ Alert Log ─ -->
+        <div class="card alert-card" id="alertCard">
+            <div class="card-header">
+                <span class="card-icon">🔔</span>
+                <span class="card-title">Alert Log</span>
+                <button class="btn-small" id="btnClearAlerts" title="Clear alerts">✕ Clear</button>
+            </div>
+            <div class="alert-list" id="alertList">
+                <div class="alert-empty">No alerts yet — system monitoring active</div>
+            </div>
+        </div>
+
+        <!-- ─ Control Panel ─ -->
+        <div class="card control-card" id="controlCard">
+            <div class="card-header">
+                <span class="card-icon">🎛️</span>
+                <span class="card-title">Controls</span>
+            </div>
+            <div class="control-buttons">
+                <button class="btn btn-test" id="btnTestAlarm">
+                    <span class="btn-icon">🧪</span>
+                    <span class="btn-label">Test Alarm</span>
+                    <span class="btn-desc">Trigger a 2s test alarm</span>
+                </button>
+                <button class="btn btn-reset" id="btnResetAlarm">
+                    <span class="btn-icon">🔇</span>
+                    <span class="btn-label">Silence Alarm</span>
+                    <span class="btn-desc">Mute the buzzer</span>
+                </button>
+            </div>
+            <div class="system-info">
+                <div class="info-row">
+                    <span>IP Address</span>
+                    <span class="mono" id="infoIP">---.---.---.---</span>
+                </div>
+                <div class="info-row">
+                    <span>Free Memory</span>
+                    <span class="mono" id="infoHeap">--- KB</span>
+                </div>
+                <div class="info-row">
+                    <span>Clients</span>
+                    <span class="mono" id="infoClients">0</span>
+                </div>
+                <div class="info-row">
+                    <span>Firmware</span>
+                    <span class="mono" id="infoFirmware">v---</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer id="footer">
+        <span>Smart Fire & Smoke Detection System v1.0.0</span>
+        <span class="footer-sep">•</span>
+        <span>ESP8266 IoT</span>
+        <span class="footer-sep">•</span>
+        <span id="footerTime">--</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

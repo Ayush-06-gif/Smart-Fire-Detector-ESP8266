@@ -1,0 +1,29 @@
+# Build artifacts
+*.o
+*.elf
+*.bin
+*.hex
+
+# Arduino IDE
+.arduino/
+build/
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# Node modules (if used for local testing)
+node_modules/
+package-lock.json
